@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bentuk Ekuivalen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">B</span> Bentuk Aljabar</a>
+    <nav><a href="evaluasi.html">Evaluasi</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="crumb"><a href="index.html">&larr; Kembali ke Bentuk Aljabar</a></div>
+      <h1>Bentuk Ekuivalen</h1>
+    </div>
+
+    <div class="box">
+      <h4>Tujuan Pembelajaran</h4>
+      <p style="margin-top:0">Setelah mempelajari subbab ini, murid diharapkan mampu:</p>
+      <ol class="goal-list">
+        <li><b>Menjelaskan</b> pengertian bentuk aljabar yang ekuivalen</li>
+        <li><b>Membuktikan</b> bahwa dua bentuk aljabar ekuivalen menggunakan sifat-sifat operasi</li>
+        <li><b>Menyederhanakan</b> bentuk aljabar menjadi bentuk ekuivalen yang paling sederhana</li>
+      </ol>
+    </div>
+
+    <section class="section">
+      <h2><span class="dot">A</span> Bagian A</h2>
+      <h3 class="title">Apa Itu Bentuk Ekuivalen?</h3>
+      <p>Dua bentuk aljabar dikatakan <b>ekuivalen</b> jika menghasilkan nilai yang <b>sama untuk setiap nilai variabel</b> yang sama. Dilambangkan dengan tanda &equiv;.</p>
+      <div class="formula">2(x + 1) &equiv; 2x + 2</div>
+
+      <div class="box">
+        <h4 style="text-align:center; font-weight:400; color:var(--muted);">Dua bentuk yang ekuivalen</h4>
+        <div style="display:flex; justify-content:center; align-items:center; gap:22px; flex-wrap:wrap; margin:18px 0;">
+          <div>
+            <div style="display:flex; gap:6px; margin-bottom:6px;">
+              <div style="width:70px; height:38px; display:flex; align-items:center; justify-content:center; background:var(--blue-tint); border:2px solid var(--blue); font-family:'Source Serif Pro',Georgia,serif;">x</div>
+              <div style="width:34px; height:38px; display:flex; align-items:center; justify-content:center; background:#fdf3dd; border:2px solid #d9b45c; font-family:'Source Serif Pro',Georgia,serif;">1</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <div style="width:70px; height:38px; display:flex; align-items:center; justify-content:center; background:var(--blue-tint); border:2px solid var(--blue); font-family:'Source Serif Pro',Georgia,serif;">x</div>
+              <div style="width:34px; height:38px; display:flex; align-items:center; justify-content:center; background:#fdf3dd; border:2px solid #d9b45c; font-family:'Source Serif Pro',Georgia,serif;">1</div>
+            </div>
+          </div>
+          <div style="font-size:20px; color:var(--muted);">&equiv;</div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <div style="width:70px; height:38px; display:flex; align-items:center; justify-content:center; background:var(--blue-tint); border:2px solid var(--blue); font-family:'Source Serif Pro',Georgia,serif;">x</div>
+            <div style="width:70px; height:38px; display:flex; align-items:center; justify-content:center; background:var(--blue-tint); border:2px solid var(--blue); font-family:'Source Serif Pro',Georgia,serif;">x</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <div style="width:34px; height:38px; display:flex; align-items:center; justify-content:center; background:#fdf3dd; border:2px solid #d9b45c; font-family:'Source Serif Pro',Georgia,serif;">1</div>
+            <div style="width:34px; height:38px; display:flex; align-items:center; justify-content:center; background:#fdf3dd; border:2px solid #d9b45c; font-family:'Source Serif Pro',Georgia,serif;">1</div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-around; font-family:'Source Serif Pro',Georgia,serif; color:var(--muted);">
+          <div>2(x + 1)</div><div>2x + 2</div>
+        </div>
+      </div>
+
+      <div class="example">
+        <span class="tag">Contoh 1</span>
+        <h4>Membuktikan dengan Substitusi</h4>
+        <p>Buktikan bahwa 2(x + 1) ekuivalen dengan 2x + 2 untuk x = 3!</p>
+        <div class="solve">Jawab</div>
+        <ul>
+          <li>2(x + 1) = 2(3 + 1) = 2(4) = 8</li>
+          <li>2x + 2 = 2(3) + 2 = 6 + 2 = 8</li>
+        </ul>
+        <p class="answer">Kedua bentuk menghasilkan 8 untuk x = 3. &#9989;</p>
+      </div>
+
+      <div class="box" style="border-left:3px solid var(--blue);">
+        <p style="margin:0;">Membuktikan ekuivalen dengan satu nilai saja <b>belum cukup</b> &mdash; kita harus yakin berlaku untuk semua nilai. Cara paling meyakinkan adalah dengan menyederhanakan menggunakan sifat distributif: 2(x + 1) = 2x + 2.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span class="dot">B</span> Bagian B</h2>
+      <h3 class="title">Menyederhanakan Menjadi Bentuk Ekuivalen</h3>
+      <p>Bentuk yang paling sederhana adalah bentuk ekuivalen yang suku-sukunya sudah tidak bisa digabungkan lagi.</p>
+
+      <div class="example">
+        <span class="tag">Contoh 2</span>
+        <p>Sederhanakan 3x + 2x + 5 &minus; 2!</p>
+        <div class="solve">Jawab</div>
+        <div class="formula">3x + 2x + 5 &minus; 2 = (3x + 2x) + (5 &minus; 2) = 5x + 3</div>
+        <p class="answer">Jadi 3x + 2x + 5 &minus; 2 &equiv; 5x + 3.</p>
+      </div>
+
+      <div class="example">
+        <span class="tag">Contoh 3</span>
+        <p>Sederhanakan 2(x + 3) + 4x!</p>
+        <div class="solve">Jawab</div>
+        <div class="formula">2(x + 3) + 4x = 2x + 6 + 4x = 6x + 6</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span class="dot">C</span> Bagian C</h2>
+      <h3 class="title">Menentukan Bentuk yang Ekuivalen</h3>
+
+      <div class="example">
+        <span class="tag">Contoh 4</span>
+        <p>Manakah yang ekuivalen dengan 3(2x + 1)?</p>
+        <p>a. 6x + 1&nbsp;&nbsp;&nbsp;b. 6x + 3&nbsp;&nbsp;&nbsp;c. 5x + 3</p>
+        <div class="solve">Jawab</div>
+        <p class="answer">3(2x + 1) = 6x + 3, jadi jawabannya <b>b</b>.</p>
+      </div>
+
+      <div class="tip">
+        <span class="ic">&#128161;</span>
+        <div><b>Tips:</b> Bentuk ekuivalen seperti dua baju yang berbeda model tetapi ukurannya sama &mdash; berbeda penampilan, sama nilainya. Selalu uji dengan menyederhanakan, bukan menebak.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span class="dot">D</span> Bagian D</h2>
+      <h3 class="title">Latihan Soal</h3>
+      <ol class="soal">
+        <li>Sederhanakan 5x + 3x &minus; 2!</li>
+        <li>Sederhanakan 4(a &minus; 2) + 3a!</li>
+        <li>Manakah yang ekuivalen dengan 2(3x + 4)? (a) 6x + 4 (b) 6x + 8 (c) 5x + 8</li>
+        <li>Buktikan dengan substitusi x = 2 bahwa 3(x + 1) ekuivalen dengan 3x + 3!</li>
+        <li>Sederhanakan x + x + x + 2!</li>
+        <li>Tuliskan bentuk ekuivalen dari 2(2x &minus; 1) + 3(x + 2)!</li>
+      </ol>
+
+      <details class="answers">
+        <summary>E. Kunci Jawaban</summary>
+        <ol>
+          <li>8x &minus; 2</li>
+          <li>4a &minus; 8 + 3a = 7a &minus; 8</li>
+          <li><b>b.</b> 6x + 8</li>
+          <li>3(2 + 1) = 9; 3(2) + 3 = 9 &mdash; keduanya 9 &#9989;</li>
+          <li>3x + 2</li>
+          <li>4x &minus; 2 + 3x + 6 = 7x + 4</li>
+        </ol>
+      </details>
+    </section>
+
+    <div class="pager-outer">
+      <div class="pager">
+        <a href="materi3.html">
+          <div class="lbl">&larr; Subbab sebelumnya</div>
+          <div class="ttl">Sifat Komutatif, Asosiatif, dan Distributif</div>
+          <div class="desc">Menggunakan sifat-sifat operasi untuk menyederhanakan bentuk aljabar</div>
+        </a>
+        <a class="next" href="materi5.html">
+          <div class="lbl">Subbab berikutnya &rarr;</div>
+          <div class="ttl">Penerapan Bentuk Aljabar</div>
+          <div class="desc">Menyelesaikan masalah kontekstual sehari-hari menggunakan bentuk aljabar</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>Bentuk Aljabar &middot; Materi Matematika Kelas VII</footer>
+</body>
+</html>

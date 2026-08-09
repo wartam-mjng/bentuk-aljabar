@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluasi Bentuk Aljabar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --success: #10b981;
+    --success-bg: #f0fdf4;
+    --success-border: #a7f3d0;
+    --danger: #ef4444;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --bg-main: #f4f6f8;
+    --bg-card: #ffffff;
+    --ink: #111827;
+    --text-main: #374151;
+    --muted: #6b7280;
+    --border-color: #e5e7eb;
+    --border-focus: #93c5fd;
+  }
+
+  * { box-sizing: border-box; }
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+  }
+
+  .wrap {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Header Topbar */
+  .topbar {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 0;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+
+  .topbar .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand {
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+  }
+
+  .mark {
+    background-color: var(--primary);
+    color: #ffffff;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-weight: 800;
+  }
+
+  .topbar nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  
+  .topbar nav a:hover {
+    color: var(--primary);
+  }
+
+  /* Halaman Utama */
+  .page-head {
+    padding: 40px 0 20px;
+  }
+
+  .crumb a {
+    display: inline-block;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 15px;
+    transition: color 0.2s;
+  }
+  
+  .crumb a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 12px 0;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .lede {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Kotak Peringatan & Petunjuk */
+  .eval-hero {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    color: #1e3a8a;
+  }
+
+  .eval-hero b {
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    color: #1e40af;
+  }
+
+  .eval-hero ul {
+    padding-left: 24px;
+    margin: 0;
+  }
+
+  .eval-hero li {
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+  }
+
+  /* Panel Umum */
+  .panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 35px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    text-align: center;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .field label {
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.2s;
+    background-color: #f9fafb;
+  }
+
+  input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+  }
+
+  /* Tombol Aksi */
+  .btn {
+    background-color: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 14px 36px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+  }
+
+  .btn:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px -1px rgba(59, 130, 246, 0.4);
+  }
+
+  .btn.secondary {
+    background-color: #ffffff;
+    color: var(--ink);
+    border: 2px solid var(--border-color);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+
+  .btn.secondary:hover {
+    background-color: #f9fafb;
+    border-color: #d1d5db;
+  }
+
+  .btn:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Status Messages */
+  .status-line {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .status-line.err { color: var(--danger); }
+  .status-line.ok { color: var(--success); }
+
+  /* Topbar Evaluasi Berjalan */
+  .quiz-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-card);
+    padding: 16px 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    position: sticky;
+    top: 15px;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  .who {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .who b {
+    color: var(--ink);
+    font-size: 1.1rem;
+  }
+
+  .timer {
+    background-color: var(--bg-main);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 800;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .timer.low {
+    background-color: var(--danger-bg);
+    color: var(--danger);
+    animation: pulse 1s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.03); }
+  }
+
+  /* Progress Bar */
+  .progress-wrap {
+    background-color: #e5e7eb;
+    height: 8px;
+    border-radius: 999px;
+    margin-bottom: 30px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    background-color: var(--success);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 999px;
+  }
+
+  .qcount {
+    text-align: center;
+    color: var(--muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+  }
+
+  /* Kartu Soal */
+  .question {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  }
+
+  .qn {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .qtext {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 25px;
+    line-height: 1.6;
+  }
+
+  .opts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* PERBAIKAN: Menggunakan align-items: flex-start agar radio button
+     selalu di atas, tidak memusat (center) saat teks jawaban menjadi dua baris. */
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    padding: 16px 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #fafafa;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .opt:hover {
+    background-color: #f3f4f6;
+    border-color: #d1d5db;
+  }
+
+  .opt.selected {
+    background-color: #eff6ff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+  }
+
+  /* PERBAIKAN: Menambahkan flex-shrink: 0 agar radio button tidak mengecil,
+     serta margin-top untuk menyelaraskannya dengan baris pertama teks. */
+  .opt input[type="radio"] {
+    margin-top: 4px;
+    margin-right: 15px;
+    transform: scale(1.3);
+    cursor: pointer;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  /* Ringkasan Skor */
+  .result-score {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .result-score .sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .result-score .big {
+    font-size: 5.5rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .result-score .of {
+    font-size: 2.2rem;
+    color: #9ca3af;
+    font-weight: 700;
+  }
+  
+  #hasil-predikat {
+    margin-top: 10px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .badges {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 25px;
+  }
+
+  .badge {
+    background-color: #f9fafb;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 18px 30px;
+    text-align: center;
+    min-width: 140px;
+  }
+
+  .badge .n {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+
+  .badge .l {
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 40px 0 20px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  /* Daftar Pembahasan */
+  .review {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .review::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 6px;
+  }
+
+  .review.correct { background-color: var(--success-bg); border-color: var(--success-border); }
+  .review.correct::before { background-color: var(--success); }
+  
+  .review.wrong { background-color: var(--danger-bg); border-color: var(--danger-border); }
+  .review.wrong::before { background-color: var(--danger); }
+
+  .review .qn { color: var(--muted); }
+  .review.correct .qn { color: #059669; font-weight: 800; }
+  .review.wrong .qn { color: #b91c1c; font-weight: 800; }
+
+  .row {
+    margin-bottom: 10px;
+    color: var(--text-main);
+    font-size: 1.05rem;
+  }
+
+  .row.you.ok {
+    font-weight: 600;
+  }
+
+  .lab {
+    font-weight: 700;
+    color: var(--ink);
+    display: inline-block;
+    width: 140px;
+  }
+
+  .expl {
+    background-color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(0,0,0,0.05);
+    padding: 18px 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    font-size: 0.95rem;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  /* Navigasi Footer (Pager) */
+  .pager-outer {
+    margin-top: 60px;
+    padding-top: 35px;
+    border-top: 1px solid var(--border-color);
+    padding-bottom: 40px;
+  }
+
+  .pager {
+    display: flex;
+    gap: 20px;
+  }
+
+  .pager a, .pager .end {
+    flex: 1;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .pager a:hover {
+    border-color: #d1d5db;
+    background-color: #f9fafb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+
+  .pager .lbl {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  .pager .ttl {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .pager .desc {
+    font-size: 0.95rem;
+    color: #4b5563;
+  }
+
+  .pager .end {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-weight: 700;
+    background-color: #f9fafb;
+    font-size: 1.1rem;
+  }
+
+  footer {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 0.95rem;
+    padding: 0 20px 30px;
+    font-weight: 500;
+  }
+
+  /* Responsivitas Layar Kecil */
+  @media (max-width: 600px) {
+    .quiz-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .pager { flex-direction: column; }
+    .lab { width: 100%; display: block; margin-bottom: 4px; }
+    .badges { flex-direction: column; gap: 10px; }
+    .badge { padding: 15px; }
+    .result-score .big { font-size: 4rem; }
+    h1 { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">B</span> Bentuk Aljabar</a>
+    <nav><a href="index.html">Semua submateri</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="crumb"><a href="index.html">&larr; Kembali ke Bentuk Aljabar</a></div>
+      <h1>Evaluasi Bentuk Aljabar</h1>
+      <p class="lede">Uji pemahamanmu terhadap seluruh materi Bentuk Aljabar secara interaktif, lengkap dengan waktu pengerjaan dan skor otomatis.</p>
+    </div>
+
+    <!-- ============ INTRO / START SCREEN ============ -->
+    <div id="screen-intro">
+      <div class="eval-hero">
+        <b>Petunjuk Pengerjaan</b>
+        <ul>
+          <li>Evaluasi terdiri dari <b>25 soal pilihan ganda</b>, mencakup seluruh 5 submateri Bentuk Aljabar secara proporsional.</li>
+          <li>Waktu pengerjaan <b>30 menit</b>. Timer mulai berjalan sejak kamu menekan tombol &ldquo;Mulai Evaluasi&rdquo;.</li>
+          <li>Jika waktu habis, evaluasi akan otomatis dikumpulkan dan dinilai berdasarkan jawaban yang sudah terisi.</li>
+          <li>Setiap soal bernilai 4 poin (skor maksimal 100).</li>
+          <li>Skor, rincian nilai, dan pembahasan lengkap akan ditampilkan setelah evaluasi selesai.</li>
+          <li>Hasil evaluasi akan tersimpan otomatis ke rekap nilai guru.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="field">
+          <label for="nama-input">Tuliskan namamu</label>
+          <input type="text" id="nama-input" placeholder="Contoh: Ayu Lestari" autocomplete="off">
+        </div>
+        <div style="margin-top:18px;">
+          <button class="btn" id="btn-mulai">Mulai Evaluasi</button>
+        </div>
+        <p id="intro-warning" class="status-line err hidden">Silakan isi namamu terlebih dahulu.</p>
+      </div>
+    </div>
+
+    <!-- ============ QUIZ SCREEN ============ -->
+    <div id="screen-quiz" class="hidden">
+      <div class="quiz-head">
+        <div class="who">Peserta: <b id="peserta-name">&mdash;</b><br><span id="answered-count">0</span> / 25 soal terjawab</div>
+        <div class="timer" id="timer-box">&#9203; <span id="timer-text">30:00</span></div>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+      <div id="pg-section">
+        <p class="qcount">25 soal pilihan ganda &middot; pilih salah satu jawaban yang paling tepat</p>
+        <div id="pg-list"></div>
+      </div>
+
+      <div class="panel" style="text-align:center;">
+        <p style="margin-top:0; color:var(--muted); font-size:13.5px;">Periksa kembali jawabanmu sebelum mengumpulkan.</p>
+        <button class="btn" id="btn-selesai">Selesai &amp; Lihat Hasil</button>
+      </div>
+    </div>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <div id="screen-hasil" class="hidden">
+      <div class="panel">
+        <div class="result-score">
+          <div class="sub">Hasil Evaluasi untuk</div>
+          <h2 style="margin:2px 0 10px; color:var(--ink);" id="hasil-nama">&mdash;</h2>
+          <div><span class="big" id="hasil-skor">0</span><span class="of">/100</span></div>
+          <div class="sub" id="hasil-predikat"></div>
+        </div>
+        <div class="badges">
+          <div class="badge"><div class="n" id="badge-pg">0/25</div><div class="l">Jawaban Benar</div></div>
+          <div class="badge"><div class="n" id="badge-waktu">00:00</div><div class="l">Waktu Terpakai</div></div>
+        </div>
+        <p class="status-line" id="sheet-status" style="justify-content:center;">Mengirim hasil ke rekap nilai&hellip;</p>
+      </div>
+
+      <h3 class="title">Pembahasan</h3>
+      <div id="review-list"></div>
+
+      <div class="panel" style="text-align:center;">
+        <button class="btn secondary" id="btn-ulangi">Ulangi Evaluasi</button>
+      </div>
+    </div>
+
+    <div class="pager-outer">
+      <div class="pager">
+        <a href="materi5.html">
+          <div class="lbl">&larr; Subbab sebelumnya</div>
+          <div class="ttl">Penerapan Bentuk Aljabar</div>
+          <div class="desc">Menyelesaikan masalah kontekstual sehari-hari menggunakan bentuk aljabar</div>
+        </a>
+        <div class="end">Ini bagian terakhir</div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>Bentuk Aljabar &middot; Materi Matematika Kelas VII</footer>
+
+<script>
+/* =========================================================================
+   KONFIGURASI PENYIMPANAN KE GOOGLE SHEETS
+   -------------------------------------------------------------------------
+   Halaman ini mengirim hasil evaluasi sebagai data form-urlencoded
+   (waktuKirim, nama, nilai, benar, total, waktuPengerjaan) ke Code.gs
+   berikut yang dideploy sebagai Web App (lihat PANDUAN-GOOGLE-SHEETS.md).
+   Skrip ini sama dengan yang dipakai materi lain — bedanya hanya nama
+   SHEET_NAME tujuan agar hasil tiap materi tersimpan di tab terpisah:
+
+     const SHEET_ID = '...';
+     const SHEET_NAME = 'BentukAljabar';   // <-- nama sheet tujuan materi ini
+     function doPost(e) {
+       var ss = SpreadsheetApp.openById(SHEET_ID);
+       var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+       if (sheet.getLastRow() === 0) {
+         sheet.appendRow(['Waktu Kirim','Nama','Nilai','Jawaban Benar','Total Soal','Waktu Pengerjaan']);
+       }
+       sheet.appendRow([e.parameter.waktuKirim, e.parameter.nama, e.parameter.nilai,
+                         e.parameter.benar, e.parameter.total, e.parameter.waktuPengerjaan]);
+       return ContentService.createTextOutput(JSON.stringify({status:'success'}))
+              .setMimeType(ContentService.MimeType.JSON);
+     }
+
+   Setelah Web App di-deploy (Execute as: Me, Who has access: Anyone),
+   tempelkan URL-nya di bawah ini.
+   ========================================================================= */
+const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzvHBqm6S2Wn-u_s94r5xoEoWNNgS2ZDV8-831ZzKAfPr8-t4oP4AU52d_eNgOszkB_XQ/exec"; // <-- tempel URL Web App Google Apps Script di sini
+
+/* ========================= BANK SOAL (25 soal, 5 soal / submateri) ========================= */
+const PG = [
+/* --- Submateri 1: Unsur Bentuk Aljabar (1-5) --- */
+{q:"Pada bentuk aljabar 5x − 3y + 7, koefisien dari y adalah...",
+ opt:["5","−3","3","7"], correct:1, expl:"Koefisien y adalah bilangan yang mengalikan y, yaitu −3."},
+{q:"Konstanta pada bentuk aljabar 4a + 9 adalah...",
+ opt:["4","a","9","4a"], correct:2, expl:"Konstanta adalah bilangan tanpa variabel, yaitu 9."},
+{q:"Banyak suku pada bentuk aljabar 3x + 2y − 5 adalah...",
+ opt:["1","2","3","4"], correct:2, expl:"Suku-sukunya adalah 3x, 2y, dan −5, sehingga ada 3 suku."},
+{q:"Pasangan suku sejenis dari bentuk aljabar 6a + 3b − 2a + b adalah...",
+ opt:["6a dan 3b","6a dan −2a","3b dan −2a","6a dan b"], correct:1, expl:"Suku sejenis memiliki variabel dan pangkat yang sama; 6a dan −2a sama-sama bervariabel a."},
+{q:"Ali membeli 4 kg apel seharga m rupiah per kg. Bentuk aljabar yang menyatakan total harga apel adalah...",
+ opt:["4 + m","4m","m/4","m − 4"], correct:1, expl:"Total harga = banyak kg × harga per kg = 4 × m = 4m rupiah."},
+
+/* --- Submateri 2: Operasi Hitung Bentuk Aljabar (6-10) --- */
+{q:"Hasil dari (7x + 3) + (2x − 5) adalah...",
+ opt:["9x − 2","9x + 2","5x − 2","9x − 8"], correct:0, expl:"(7x + 3) + (2x − 5) = 7x + 2x + 3 − 5 = 9x − 2"},
+{q:"Hasil dari (5a + 2b) − (3a − b) adalah...",
+ opt:["2a + 3b","2a + b","8a + b","2a − 3b"], correct:0, expl:"(5a + 2b) − (3a − b) = 5a − 3a + 2b + b = 2a + 3b"},
+{q:"Hasil dari 3(2x + 4) adalah...",
+ opt:["6x + 4","6x + 12","2x + 12","6x + 7"], correct:1, expl:"3(2x + 4) = 3·2x + 3·4 = 6x + 12"},
+{q:"Hasil dari (x + 3)(x + 2) adalah...",
+ opt:["x² + 5x + 6","x² + 6x + 5","x² + 5","x² + 6"], correct:0, expl:"(x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6"},
+{q:"Hasil dari 6x² : 2x adalah...",
+ opt:["3x","3x²","12x","3"], correct:0, expl:"6x² : 2x = (6/2) · (x²/x) = 3x"},
+
+/* --- Submateri 3: Sifat Komutatif, Asosiatif, Distributif (11-15) --- */
+{q:"Bentuk 3x + 5x = 5x + 3x menunjukkan sifat...",
+ opt:["Komutatif","Asosiatif","Distributif","Identitas"], correct:0, expl:"Sifat komutatif: urutan penjumlahan/perkalian tidak mengubah hasil, a + b = b + a."},
+{q:"Bentuk (2x + 3x) + 4x = 2x + (3x + 4x) menunjukkan sifat...",
+ opt:["Komutatif","Asosiatif","Distributif","Komutatif dan distributif"], correct:1, expl:"Sifat asosiatif: cara mengelompokkan penjumlahan/perkalian tidak mengubah hasil."},
+{q:"Hasil dari 4(x + 3) dengan menggunakan sifat distributif adalah...",
+ opt:["4x + 3","4x + 12","x + 12","4x + 7"], correct:1, expl:"4(x + 3) = 4·x + 4·3 = 4x + 12 (sifat distributif)"},
+{q:"Hasil dari −3(2y − 1) adalah...",
+ opt:["−6y − 3","−6y + 3","6y − 3","−6y − 1"], correct:1, expl:"−3(2y − 1) = (−3)·2y + (−3)·(−1) = −6y + 3"},
+{q:"Manakah pernyataan yang benar tentang sifat komutatif?",
+ opt:["Berlaku untuk semua operasi termasuk pengurangan","Hanya berlaku pada penjumlahan dan perkalian","Hanya berlaku pada pembagian","Tidak berlaku pada bentuk aljabar"], correct:1, expl:"Sifat komutatif berlaku pada penjumlahan dan perkalian, tetapi tidak berlaku pada pengurangan dan pembagian."},
+
+/* --- Submateri 4: Bentuk Ekuivalen (16-20) --- */
+{q:"Bentuk aljabar 2(x + 1) ekuivalen dengan...",
+ opt:["2x + 1","2x + 2","x + 2","2x"], correct:1, expl:"2(x + 1) = 2x + 2 (sifat distributif), sehingga 2(x + 1) ≡ 2x + 2."},
+{q:"Bentuk sederhana dari 3x + 2x + 5 − 2 adalah...",
+ opt:["5x + 3","5x + 7","5x + 2","6x + 3"], correct:0, expl:"3x + 2x + 5 − 2 = (3x + 2x) + (5 − 2) = 5x + 3"},
+{q:"Manakah yang ekuivalen dengan 3(2x + 1)?",
+ opt:["6x + 1","6x + 3","5x + 3","3x + 1"], correct:1, expl:"3(2x + 1) = 6x + 3"},
+{q:"Untuk membuktikan bahwa dua bentuk aljabar ekuivalen untuk SEMUA nilai variabel, cara yang paling tepat adalah...",
+ opt:["Mensubstitusi satu nilai variabel saja","Menyederhanakan kedua bentuk menggunakan sifat-sifat operasi","Menebak berdasarkan tampilannya","Membandingkan banyak sukunya saja"], correct:1, expl:"Substitusi satu nilai hanya membuktikan untuk nilai itu; cara paling meyakinkan adalah menyederhanakan kedua bentuk menggunakan sifat-sifat operasi (misalnya distributif)."},
+{q:"Bentuk sederhana dari 2(x + 3) + 4x adalah...",
+ opt:["6x + 3","6x + 6","2x + 6","6x + 7"], correct:1, expl:"2(x + 3) + 4x = 2x + 6 + 4x = 6x + 6"},
+
+/* --- Submateri 5: Penerapan Bentuk Aljabar (21-25) --- */
+{q:"Sebuah warung menjual x kg beras seharga Rp12.000 per kg. Bentuk aljabar untuk total harga beras adalah...",
+ opt:["12.000 + x","12.000x","x/12.000","12.000 − x"], correct:1, expl:"Total harga = harga per kg × banyak kg = 12.000x rupiah."},
+{q:"Sebuah persegi panjang memiliki panjang (x + 2) m dan lebar x m. Bentuk aljabar untuk luasnya adalah...",
+ opt:["x² + 2x","x² + 2","2x + 2","x + 2"], correct:0, expl:"Luas = panjang × lebar = (x + 2) × x = x² + 2x"},
+{q:"Umur ayah 4 tahun lebih tua dari 3 kali umur anaknya (a tahun). Jika a = 12, umur ayah adalah...",
+ opt:["36 tahun","40 tahun","16 tahun","44 tahun"], correct:1, expl:"Umur ayah = 3a + 4 = 3(12) + 4 = 36 + 4 = 40 tahun"},
+{q:"Sebuah segitiga sama kaki memiliki panjang kaki (2x + 1) cm dan alas x cm. Bentuk aljabar untuk kelilingnya adalah...",
+ opt:["3x + 1","5x + 2","4x + 2","5x + 1"], correct:1, expl:"K = (2x + 1) + (2x + 1) + x = 5x + 2"},
+{q:"Seorang penjual membeli a kg mangga seharga Rp25.000/kg, lalu menjualnya Rp30.000/kg. Bentuk aljabar untuk keuntungannya adalah...",
+ opt:["5.000a rupiah","25.000a rupiah","55.000a rupiah","30.000a rupiah"], correct:0, expl:"Keuntungan = harga jual − harga beli = 30.000a − 25.000a = 5.000a rupiah"}
+];
+
+const DURATION = 30 * 60; // 30 menit
+let timeLeft = DURATION;
+let timerHandle = null;
+let startedAt = null;
+
+/* ---------------- render soal ---------------- */
+const pgList = document.getElementById('pg-list');
+PG.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.innerHTML = `<div class="qn">Soal ${i+1} dari 25</div>
+    <div class="qtext">${item.q}</div>
+    <div class="opts" data-qi="${i}">
+      ${item.opt.map((o,oi)=>`
+        <label class="opt" data-oi="${oi}">
+          <input type="radio" name="pg${i}" value="${oi}">
+          <span>${o}</span>
+        </label>`).join('')}
+    </div>`;
+  pgList.appendChild(div);
+});
+
+/* ---------------- interaksi opsi & progres ---------------- */
+function updateProgress(){
+  let answered = 0;
+  PG.forEach((_,i)=>{ if(document.querySelector(`input[name="pg${i}"]:checked`)) answered++; });
+  document.getElementById('answered-count').textContent = answered;
+  document.getElementById('progress-bar').style.width = (answered/25*100)+'%';
+}
+
+pgList.addEventListener('click', (e)=>{
+  const label = e.target.closest('.opt');
+  if(!label) return;
+  const wrap = label.closest('.opts');
+  wrap.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+  label.classList.add('selected');
+  const input = label.querySelector('input');
+  input.checked = true;
+  updateProgress();
+});
+
+/* ---------------- mulai evaluasi ---------------- */
+document.getElementById('btn-mulai').addEventListener('click', ()=>{
+  const nama = document.getElementById('nama-input').value.trim();
+  if(!nama){
+    document.getElementById('intro-warning').classList.remove('hidden');
+    return;
+  }
+  document.getElementById('peserta-name').textContent = nama;
+  document.getElementById('screen-intro').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  startedAt = Date.now();
+  timerHandle = setInterval(tick, 1000);
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+function tick(){
+  timeLeft--;
+  const m = Math.floor(timeLeft/60).toString().padStart(2,'0');
+  const s = (timeLeft%60).toString().padStart(2,'0');
+  document.getElementById('timer-text').textContent = `${m}:${s}`;
+  if(timeLeft <= 60){ document.getElementById('timer-box').classList.add('low'); }
+  if(timeLeft <= 0){
+    clearInterval(timerHandle);
+    finishEvaluation(true);
+  }
+}
+
+document.getElementById('btn-selesai').addEventListener('click', ()=>{
+  let terjawab = 0;
+  PG.forEach((_,i)=>{ if(document.querySelector(`input[name="pg${i}"]:checked`)) terjawab++; });
+  if(terjawab < PG.length){
+    if(!confirm(`Kamu baru menjawab ${terjawab} dari ${PG.length} soal. Yakin ingin menyelesaikan evaluasi sekarang?`)) return;
+  }
+  clearInterval(timerHandle);
+  finishEvaluation(false);
+});
+
+/* ---------------- penilaian ---------------- */
+function finishEvaluation(otomatis){
+  document.getElementById('screen-quiz').classList.add('hidden');
+  document.getElementById('screen-hasil').classList.remove('hidden');
+
+  const nama = document.getElementById('peserta-name').textContent;
+  const waktuTerpakaiSec = DURATION - Math.max(timeLeft,0);
+
+  let pgBenar = 0;
+  const pgJawaban = PG.map((item,i)=>{
+    const checked = document.querySelector(`input[name="pg${i}"]:checked`);
+    const userIdx = checked ? parseInt(checked.value) : null;
+    const isCorrect = userIdx === item.correct;
+    if(isCorrect) pgBenar++;
+    return {userIdx, isCorrect};
+  });
+
+  const skor = Math.round(pgBenar*4);
+
+  document.getElementById('hasil-nama').textContent = nama;
+  document.getElementById('hasil-skor').textContent = skor;
+  document.getElementById('badge-pg').textContent = `${pgBenar}/25`;
+  const mm = Math.floor(waktuTerpakaiSec/60).toString().padStart(2,'0');
+  const ss = (waktuTerpakaiSec%60).toString().padStart(2,'0');
+  document.getElementById('badge-waktu').textContent = `${mm}:${ss}`;
+
+  let predikat = 'Terus berlatih ya!';
+  if(skor >= 90) predikat = 'Luar biasa! Pemahamanmu sangat kuat.';
+  else if(skor >= 75) predikat = 'Bagus! Pemahamanmu sudah baik.';
+  else if(skor >= 60) predikat = 'Cukup baik, masih bisa ditingkatkan.';
+  document.getElementById('hasil-predikat').textContent = otomatis
+    ? 'Waktu 30 menit telah habis — evaluasi diselesaikan otomatis. ' + predikat
+    : predikat;
+
+  renderReview(pgJawaban);
+  sendToSheet({ nama, skor, pgBenar, waktuTerpakaiSec, otomatis });
+
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderReview(pgJawaban){
+  const box = document.getElementById('review-list');
+  box.innerHTML = '';
+  PG.forEach((item,i)=>{
+    const j = pgJawaban[i];
+    const userText = j.userIdx===null ? '<i>Tidak dijawab</i>' : `${item.opt[j.userIdx]}`;
+    const div = document.createElement('div');
+    div.className = 'review ' + (j.isCorrect ? 'correct' : 'wrong');
+    div.innerHTML = `
+      <div class="qn">Soal ${i+1} ${j.isCorrect ? '✓ Benar' : '✕ Salah'}</div>
+      <div class="qtext">${item.q}</div>
+      <div class="row you ${j.isCorrect?'ok':''}"><span class="lab">Jawabanmu:</span> ${userText}</div>
+      <div class="row"><span class="lab">Jawaban benar:</span> ${item.opt[item.correct]}</div>
+      <div class="expl">${item.expl}</div>`;
+    box.appendChild(div);
+  });
+}
+
+/* ---------------- kirim & simpan ke Google Sheets ---------------- */
+function sendToSheet(payload){
+  const statusEl = document.getElementById('sheet-status');
+  const mm = Math.floor(payload.waktuTerpakaiSec/60).toString().padStart(2,'0');
+  const ss = (payload.waktuTerpakaiSec%60).toString().padStart(2,'0');
+  const waktuPengerjaan = payload.otomatis ? 'Waktu habis (30 menit)' : `${mm} menit ${ss} detik`;
+  const waktuKirim = new Date().toLocaleString('id-ID');
+
+  const record = {
+    tujuan: 'BentukAljabar', // SUDAH DIPERBAIKI: Parameter 'tujuan' yang wajib ada untuk Code.gs
+    waktuKirim,
+    nama: payload.nama,
+    nilai: payload.skor,
+    benar: payload.pgBenar,
+    total: 25,
+    waktuPengerjaan
+  };
+
+  // simpan cadangan lokal (selalu berjalan, terlepas dari Google Sheets)
+  try{
+    const key = 'evaluasi-bentuk-aljabar';
+    const prev = JSON.parse(localStorage.getItem(key) || '[]');
+    prev.push(record);
+    localStorage.setItem(key, JSON.stringify(prev));
+  }catch(e){ /* localStorage tidak tersedia, lewati */ }
+
+  if(!SHEET_WEBAPP_URL){
+    statusEl.textContent = 'Hasil tersimpan di perangkat ini. Hubungkan Google Sheets pada SHEET_WEBAPP_URL agar hasil tersimpan otomatis di server.';
+    statusEl.classList.add('err');
+    return;
+  }
+
+  statusEl.textContent = 'Menyimpan hasil ke Google Sheet...';
+  const params = new URLSearchParams();
+  Object.keys(record).forEach(k => params.append(k, record[k]));
+
+  // Dikirim sebagai form-urlencoded dengan mode 'no-cors' (sesuai Code.gs
+  // yang membaca lewat e.parameter). Karena no-cors, respons tidak bisa
+  // dibaca oleh browser — keberhasilan pengiriman ditandai saat fetch
+  // selesai tanpa error jaringan.
+  fetch(SHEET_WEBAPP_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {'Content-Type':'application/x-www-form-urlencoded'},
+    body: params.toString()
+  }).then(()=>{
+    statusEl.textContent = '✅ Hasil telah dikirim ke Google Sheet.';
+    statusEl.classList.add('ok');
+  }).catch(()=>{
+    statusEl.textContent = '⚠️ Gagal mengirim hasil ke Google Sheet, tetapi hasil sudah tersimpan di perangkat ini.';
+    statusEl.classList.add('err');
+  });
+}
+
+/* ---------------- ulangi ---------------- */
+document.getElementById('btn-ulangi').addEventListener('click', ()=>{
+  location.reload();
+});
+</script>
+</body>
+</html>
